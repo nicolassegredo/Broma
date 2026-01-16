@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Broma del dia</title>
+</head>
+<body>
+  <h2>😂 Broma del dia</h2>
+  <p id="broma">Carregant broma...</p>
+
+  <script>
+    fetch("https://official-joke-api.appspot.com/jokes/random")
+      .then(res => res.json())
+      .then(dades => {
+        document.getElementById("broma").innerHTML =
+          dades.setup + "<br><b>" + dades.punchline + "</b>";
+      });
+  </script>
+</body>
+</html>
